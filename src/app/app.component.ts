@@ -3,6 +3,7 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { PasswordStrengthValidator, checkPassword } from './password.validator';
  
 @Component({
+  standalone: false,
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
@@ -22,7 +23,6 @@ export class AppComponent {
   });
   showData: boolean = false;
   getFormData(){
-    console.log(this.epicteNetForm);
     this.showData = true;
     
   }
