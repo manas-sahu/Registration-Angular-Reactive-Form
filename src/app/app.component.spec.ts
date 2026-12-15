@@ -1,9 +1,11 @@
-import { TestBed, async } from '@angular/core/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { TestBed, waitForAsync } from '@angular/core/testing';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
+      imports: [ReactiveFormsModule],
       declarations: [
         AppComponent
       ],
@@ -22,10 +24,16 @@ describe('AppComponent', () => {
     expect(app.title).toEqual('Epictenet');
   });
 
-  it('should render title', () => {
+  it('renders masked password inputs without disclosing invalid values', () => {
     const fixture = TestBed.createComponent(AppComponent);
+    const controls = fixture.componentInstance.epicteNetForm.controls;
+    const log = spyOn(console, 'log');
+    controls.password.setValue('weak');
+    controls.reapeatPassword.setValue('mismatch');
     fixture.detectChanges();
-    const compiled = fixture.nativeElement;
-    expect(compiled.querySelector('.content span').textContent).toContain('Epictenet app is running!');
+    expect(fixture.nativeElement.querySelectorAll('input[type=password]').length).toBe(2);
+    expect(controls.password.errors).toEqual({ passwordStrength: true });
+    expect(controls.reapeatPassword.errors).toEqual({ checkPassword: true });
+    expect(log).not.toHaveBeenCalled();
   });
 });
